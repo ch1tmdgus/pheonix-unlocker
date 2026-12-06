@@ -2,17 +2,59 @@
 
 [English](README.md) | [한국어](README.ko.md)
 
-A local access-gate patcher for the macOS Apple Silicon build of Discord Phoenix.
+A local access-gate patcher for Discord Phoenix on macOS Apple Silicon and an experimental Windows x64 build.
 
 **Download and install the original client yourself before using this tool.** This repository does not include, download, or distribute the original client. It is an independent tool and is not affiliated with or endorsed by Discord.
 
 | Platform | Status |
 | --- | --- |
 | macOS · Apple Silicon (ARM64) | Available — tested with build 2498 |
-| Windows | **Coming soon** |
+| Windows · x64 | **Experimental** — exact 0.1.0.2383 executable only; app sign-in untested |
 | macOS · Intel | Not supported |
 
-## One-line usage
+## Windows (experimental)
+
+**Download and install or extract the original Windows client yourself.** This repository includes no client executable or account data. The Windows script requires Windows PowerShell 5.1 or PowerShell 7; Python is not required.
+
+Only the exact supplied **0.1.0.2383 x64** executable is supported. Its SHA-256 must match:
+
+```text
+2a88fbc673a73937c3995c189b8127b3477afee468479bbf14d9c30d1e0a2945
+```
+
+The matching access-gate function has been identified by static analysis. PowerShell 7 on macOS was used to test file editing, backup, restore, and failure rollback with Windows process enumeration mocked. Native Windows process checks, Windows PowerShell 5.1 execution, and **Windows app launch and sign-in have not been tested**. Treat this release as experimental. A different build is rejected without modification, even if its displayed version is the same.
+
+Quit Phoenix completely, including its system tray icon. Run this in **PowerShell**:
+
+```powershell
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1')))
+```
+
+If the installation cannot be detected, specify the executable (or its containing folder):
+
+```powershell
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1'))) -ExePath 'C:\path\to\DiscordPhoenix\app\Discord.exe'
+```
+
+Add `-Check` to inspect compatibility without changing files, `-Lang ko` for Korean output, or `-Restore` to restore the latest backup for the specified executable path. These switches can be combined with `-ExePath`. `-Check` and `-Restore` cannot be combined.
+
+Local examples after reviewing the downloaded source:
+
+```powershell
+.\install.ps1 -ExePath 'C:\path\to\DiscordPhoenix\app\Discord.exe' -Check
+.\install.ps1 -ExePath 'C:\path\to\DiscordPhoenix\app\Discord.exe'
+.\install.ps1 -ExePath 'C:\path\to\DiscordPhoenix\app\Discord.exe' -Restore
+```
+
+Only `Discord.exe` is changed. The script verifies the exact original hash, backs up the executable and recovery metadata under `%LOCALAPPDATA%\pheonix-unlocker\backups`, modifies a staged copy, verifies the expected output hash, and uses a same-directory atomic file replacement. If installation fails, it attempts rollback. DLLs, installers, account files, and caches are not changed or backed up.
+
+`-BackupDir 'D:\PhoenixBackups'` overrides the backup root; use the same option when restoring. Restore creates a pre-restore backup, so repeating it can toggle between the latest states rather than step through history. If the app folder is protected, use a terminal with permission to write there; the script does not elevate itself or change execution policy.
+
+Editing the executable invalidates its existing Authenticode signature. Windows may consequently warn about or block the modified file. The script does not disable Windows security protections. Future updates may overwrite the patch and require a new supported profile. Normal Discord login and two-factor authentication remain required.
+
+The supplied archive contained account/cache files in addition to app binaries. Do not upload or redistribute that full archive as part of this repository.
+
+## macOS one-line usage
 
 Quit Discord Phoenix completely with **Command+Q**, then run:
 
@@ -44,7 +86,7 @@ curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/ins
 curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --app "$HOME/Applications/Discord Phoenix.app"
 ```
 
-## Backups and restore
+## macOS backups and restore
 
 Before changing the installed app, the tool creates a full backup here:
 
@@ -60,7 +102,7 @@ curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/ins
 
 Add the same `--app` and `--backup-dir` options if you used custom paths. Restore also backs up the current app before overwriting it. Do not repeat restore expecting it to step backwards through history: the newest backup may be the pre-restore state. Older full app bundles remain in their timestamped folders for manual recovery.
 
-## Compatibility and behavior
+## macOS compatibility and behavior
 
 - Tested on Discord Phoenix **0.1.0, build 2498**, macOS ARM64. Other versions and devices have not been verified.
 - Finds the known function by an instruction signature rather than a fixed file offset. Known relocation fields are masked; a different compiler layout or code change can still make it incompatible.
@@ -83,6 +125,18 @@ python3 patcher.py
 python3 -m unittest discover -s tests -v
 python3 build_installer.py
 bash -n install.sh
+```
+
+Windows script syntax check (PowerShell):
+
+```powershell
+.\tests\Test-WindowsScript.ps1
+```
+
+Optional file-operation integration test against a local copy of the supported executable:
+
+```powershell
+.\tests\Test-WindowsScript.ps1 -FixturePath 'C:\path\to\app\Discord.exe'
 ```
 
 After changing `patcher.py`, regenerate and commit `install.sh` too. The installer embeds the Python source and makes no additional network requests.

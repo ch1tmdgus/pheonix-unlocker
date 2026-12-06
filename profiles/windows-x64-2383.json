@@ -1,0 +1,13 @@
+{
+  "source_sha256": "2a88fbc673a73937c3995c189b8127b3477afee468479bbf14d9c30d1e0a2945",
+  "patched_sha256": "c5d1c0fb55d716ba74ea2abdcdd23737cb69619cd10225b28a8f79b1dc826c00",
+  "offset": 155340460,
+  "original": "415741565657",
+  "patch": "b801000000c3",
+  "function_sha256": "c13402351036e0d752a3557c7b83ca0fb426cd7574d02c385e15840336a3fe0f",
+  "function_size": 163,
+  "size": 512091064,
+  "version": "0.1.0.2383",
+  "architecture": "x86-64",
+  "runtime_signin_tested": false
+}
