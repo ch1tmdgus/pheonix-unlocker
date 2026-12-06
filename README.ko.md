@@ -17,7 +17,7 @@ macOS Apple Silicon용 Discord Phoenix의 로컬 접근 제한을 수정하는 �
 Discord Phoenix를 **Command+Q로 완전히 종료**한 뒤 실행하세요.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash -s -- --lang ko
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --lang ko
 ```
 
 > **저장소 설정:** 업로드 후 두 README의 `YOUR_USERNAME`을 본인 GitHub 사용자명으로 바꾸세요. 기본 브랜치는 `main`이어야 하며, 다른 이름이면 URL도 수정해야 합니다. 저장소를 공개한 뒤 명령어를 사용할 수 있습니다.
