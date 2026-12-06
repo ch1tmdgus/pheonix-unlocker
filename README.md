@@ -17,7 +17,7 @@ A local access-gate patcher for the macOS Apple Silicon build of Discord Phoenix
 Quit Discord Phoenix completely with **Command+Q**, then run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash
 ```
 
 > **Repository setup:** Replace `YOUR_USERNAME` in both README files with your GitHub username after uploading. The default branch must be `main`, or the URLs must be updated. The command will work after your repository is publicly accessible.
