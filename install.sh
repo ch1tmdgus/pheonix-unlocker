@@ -10,7 +10,7 @@ main() {
     echo "Python 3 is required. / Python 3를 먼저 설치하세요." >&2
     exit 1
   fi
-  payload_file="$(mktemp -t pheonix-unlocker)"
+  payload_file="$(/usr/bin/mktemp -t pheonix-unlocker.XXXXXX)"
   trap 'rm -f "$payload_file"' EXIT
   cat > "$payload_file" <<'PHEONIX_PAYLOAD_END'
 #!/usr/bin/env python3

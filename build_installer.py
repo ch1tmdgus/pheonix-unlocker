@@ -19,7 +19,7 @@ main() {
     exit 1
   fi
   local payload_file
-  payload_file="$(mktemp -t pheonix-unlocker)"
+  payload_file="$(/usr/bin/mktemp -t pheonix-unlocker.XXXXXX)"
   trap 'rm -f "$payload_file"' EXIT
   cat > "$payload_file" <<'PHEONIX_PAYLOAD_END'
 '''+payload+'''PHEONIX_PAYLOAD_END

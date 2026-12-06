@@ -20,7 +20,7 @@ Quit Discord Phoenix completely with **Command+Q**, then run:
 curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash
 ```
 
-> **Repository setup:** Replace `YOUR_USERNAME` in both README files with your GitHub username after uploading. The default branch must be `main`, or the URLs must be updated. The command will work after your repository is publicly accessible.
+> **Repository setup:** Upload these files to the public `ch1tmdgus/pheonix-unlocker` repository with `main` as the default branch. The commands will work after `install.sh` is available at the URLs shown below.
 
 The default app path is `/Applications/Discord Phoenix.app`. Python 3 and the macOS `codesign` command are required. The installer does not install dependencies. If the app is still running, it stops and asks you to quit the app before retrying. It requests your Mac administrator password only if the app files require elevated write permission.
 
@@ -29,19 +29,19 @@ Normal Discord sign-in and two-factor authentication are still required. This to
 ### Korean output
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash -s -- --lang ko
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --lang ko
 ```
 
 ### Check compatibility without making changes
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash -s -- --check
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --check
 ```
 
 ### Custom app path
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash -s -- --app "$HOME/Applications/Discord Phoenix.app"
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --app "$HOME/Applications/Discord Phoenix.app"
 ```
 
 ## Backups and restore
@@ -55,7 +55,7 @@ Before changing the installed app, the tool creates a full backup here:
 Restore the latest backup associated with the same app path:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash -s -- --restore
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --restore
 ```
 
 Add the same `--app` and `--backup-dir` options if you used custom paths. Restore also backs up the current app before overwriting it. Do not repeat restore expecting it to step backwards through history: the newest backup may be the pre-restore state. Older full app bundles remain in their timestamped folders for manual recovery.

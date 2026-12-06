@@ -20,7 +20,7 @@ Discord Phoenix를 **Command+Q로 완전히 종료**한 뒤 실행하세요.
 curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --lang ko
 ```
 
-> **저장소 설정:** 업로드 후 두 README의 `YOUR_USERNAME`을 본인 GitHub 사용자명으로 바꾸세요. 기본 브랜치는 `main`이어야 하며, 다른 이름이면 URL도 수정해야 합니다. 저장소를 공개한 뒤 명령어를 사용할 수 있습니다.
+> **저장소 설정:** 공개 저장소 `ch1tmdgus/pheonix-unlocker`의 `main` 브랜치에 파일을 업로드하세요. 아래 URL에서 `install.sh`에 접근할 수 있게 되면 명령어를 사용할 수 있습니다.
 
 기본 앱 경로는 `/Applications/Discord Phoenix.app`입니다. Python 3와 macOS의 `codesign` 명령이 필요하며, 의존 프로그램은 자동 설치하지 않습니다. 실행 중인 앱이 감지되면 종료 후 다시 실행하도록 안내하고 중단합니다. 앱 파일에 쓰기 권한이 없을 때만 Mac 관리자 암호를 요청합니다.
 
@@ -29,13 +29,13 @@ curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/ins
 ### 변경 없이 호환성 확인
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash -s -- --lang ko --check
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --lang ko --check
 ```
 
 ### 앱 경로 직접 지정
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash -s -- --lang ko --app "$HOME/Applications/Discord Phoenix.app"
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --lang ko --app "$HOME/Applications/Discord Phoenix.app"
 ```
 
 ## 백업과 복원
@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main
 같은 앱 경로에 해당하는 최신 백업 복원:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/pheonix-unlocker/main/install.sh | bash -s -- --lang ko --restore
+curl -fsSL https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.sh | bash -s -- --lang ko --restore
 ```
 
 별도 경로를 사용했다면 동일한 `--app`, `--backup-dir` 옵션을 붙이세요. 복원 전 현재 앱도 백업합니다. 따라서 복원을 반복한다고 과거 백업을 순서대로 복원하지는 않습니다. 가장 최근 백업은 복원 직전 상태일 수 있습니다. 이전 백업은 타임스탬프별 폴더에서 직접 찾을 수 있습니다.
