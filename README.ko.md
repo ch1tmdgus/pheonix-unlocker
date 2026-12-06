@@ -27,13 +27,15 @@ macOS Apple Silicon 및 실험적 Windows x64 빌드에서 Discord Phoenix의 �
 트레이 아이콘을 포함해 Phoenix를 완전히 종료한 뒤 **PowerShell**에서 실행하세요.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1'))) -Lang ko
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1').TrimStart([char]0xFEFF))) -Lang ko
 ```
+
+이 명령은 스크립트 블록을 만들기 전에 UTF-8 BOM을 제거합니다. 이 처리가 없으면 원격으로 읽은 코드에서 `CmdletBinding` / `param` 구문 오류가 날 수 있으므로 유지하세요.
 
 설치 위치를 자동으로 찾지 못하면 실행 파일이나 해당 폴더를 직접 지정하세요.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1'))) -Lang ko -ExePath 'C:\path\to\DiscordPhoenix\app\Discord.exe'
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1').TrimStart([char]0xFEFF))) -Lang ko -ExePath 'C:\path\to\DiscordPhoenix\app\Discord.exe'
 ```
 
 `-Check`는 파일을 변경하지 않는 호환성 검사, `-Restore`는 해당 실행 파일 경로의 최신 백업 복원입니다. `-ExePath`, `-Lang ko`와 함께 사용할 수 있으며 `-Check`와 `-Restore`는 동시에 사용할 수 없습니다.

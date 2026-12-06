@@ -7,6 +7,10 @@ $tokens = $null
 $parseErrors = $null
 $null = [System.Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$parseErrors)
 if ($parseErrors.Count -gt 0) { throw ($parseErrors | Out-String) }
+# Invoke-RestMethod can preserve the BOM as U+FEFF in a returned string.
+$remoteText = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($scriptPath))
+$null = [scriptblock]::Create($remoteText.TrimStart([char]0xFEFF))
+Write-Host 'Remote text / BOM regression check passed.'
 Write-Host 'PowerShell syntax passed.'
 if ([string]::IsNullOrWhiteSpace($FixturePath)) { return }
 $sourceFile = (Get-Item -LiteralPath $FixturePath).FullName

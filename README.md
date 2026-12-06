@@ -27,13 +27,15 @@ The matching access-gate function has been identified by static analysis. PowerS
 Quit Phoenix completely, including its system tray icon. Run this in **PowerShell**:
 
 ```powershell
-& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1')))
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1').TrimStart([char]0xFEFF)))
 ```
+
+The command strips the UTF-8 BOM before creating a script block. Keep this step: without it, remote text can cause an unexpected `CmdletBinding` / `param` parse error.
 
 If the installation cannot be detected, specify the executable (or its containing folder):
 
 ```powershell
-& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1'))) -ExePath 'C:\path\to\DiscordPhoenix\app\Discord.exe'
+& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/ch1tmdgus/pheonix-unlocker/main/install.ps1').TrimStart([char]0xFEFF))) -ExePath 'C:\path\to\DiscordPhoenix\app\Discord.exe'
 ```
 
 Add `-Check` to inspect compatibility without changing files, `-Lang ko` for Korean output, or `-Restore` to restore the latest backup for the specified executable path. These switches can be combined with `-ExePath`. `-Check` and `-Restore` cannot be combined.
